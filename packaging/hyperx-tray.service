@@ -1,0 +1,14 @@
+[Unit]
+Description=HyperX Cloud III Wireless tray icon
+PartOf=graphical-session.target
+After=graphical-session.target pipewire-pulse.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+ExecStart=/usr/bin/hyperx-tray
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

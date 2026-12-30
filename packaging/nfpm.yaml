@@ -1,0 +1,47 @@
+# RPM and DEB. Run through packaging/build.sh, which sets VERSION.
+name: hyperx-status
+arch: all
+platform: linux
+version: ${VERSION}
+version_schema: none
+release: 1
+section: sound
+maintainer: jtexeira <jtexeira@users.noreply.github.com>
+license: MIT
+homepage: https://github.com/jtexeira/hyperx-status
+description: |-
+  Tray icon for the HyperX Cloud III Wireless headset
+  Shows battery and mic state, mutes the headset and its OS mic with one
+  click, and turns its audio device off while the headset is off.
+
+contents:
+  - {src: hyperx-tray.py, dst: /usr/share/hyperx-status/hyperx-tray.py, file_info: {mode: 0755}}
+  - {src: hyperx-status.py, dst: /usr/share/hyperx-status/hyperx-status.py, file_info: {mode: 0755}}
+  - {src: hyperx.py, dst: /usr/share/hyperx-status/hyperx.py, file_info: {mode: 0644}}
+  - {src: /usr/share/hyperx-status/hyperx-tray.py, dst: /usr/bin/hyperx-tray, type: symlink}
+  - {src: /usr/share/hyperx-status/hyperx-status.py, dst: /usr/bin/hyperx-status, type: symlink}
+  - {src: packaging/70-hyperx-cloud3.rules, dst: /usr/lib/udev/rules.d/70-hyperx-cloud3.rules, file_info: {mode: 0644}}
+  - {src: packaging/hyperx-tray.service, dst: /usr/lib/systemd/user/hyperx-tray.service, file_info: {mode: 0644}}
+  - {src: packaging/hyperx-status.desktop, dst: /usr/share/applications/hyperx-status.desktop, file_info: {mode: 0644}}
+  - {src: assets/icon.svg, dst: /usr/share/icons/hicolor/scalable/apps/hyperx-status.svg, file_info: {mode: 0644}}
+  - {src: LICENSE, dst: /usr/share/licenses/hyperx-status/LICENSE, type: license, file_info: {mode: 0644}, packager: rpm}
+  - {src: LICENSE, dst: /usr/share/doc/hyperx-status/copyright, file_info: {mode: 0644}, packager: deb}
+
+scripts:
+  postinstall: packaging/reload-udev.sh
+
+overrides:
+  rpm:
+    depends:
+      - python3-gobject-base
+      - python3-pyudev
+      - python3-cairo
+      - libdbusmenu
+      - /usr/bin/pactl
+  deb:
+    depends:
+      - python3-gi
+      - python3-pyudev
+      - python3-cairo
+      - gir1.2-dbusmenu-glib-0.4
+      - pulseaudio-utils (>= 16)

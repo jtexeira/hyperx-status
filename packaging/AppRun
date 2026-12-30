@@ -1,0 +1,19 @@
+#!/bin/sh
+# No argument starts the tray. "status ..." runs the terminal tool. "udev-rule" prints the access rule.
+here=$(dirname "$(readlink -f "$0")")
+share=$here/usr/share/hyperx-status
+
+if [ "${1:-}" = udev-rule ]; then
+    exec cat "$share/70-hyperx-cloud3.rules"
+fi
+script=hyperx-tray.py
+if [ "${1:-}" = status ]; then
+    shift
+    script=hyperx-status.py
+fi
+export PATH="$here/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$here/usr/lib"
+export PYTHONHOME="$here/usr" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export GI_TYPELIB_PATH="$here/usr/lib/girepository-1.0"
+unset PYTHONPATH
+exec "$here/usr/bin/python3" "$share/$script" "$@"

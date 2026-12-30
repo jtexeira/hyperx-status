@@ -1,0 +1,2 @@
+# Let the logged-in user read the HyperX Cloud III Wireless dongle
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="05b7", TAG+="uaccess"

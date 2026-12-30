@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HyperX Status
+Comment=Battery and mic state of the HyperX Cloud III Wireless headset
+Exec=hyperx-tray
+Icon=hyperx-status
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=headset;battery;microphone;mute;
