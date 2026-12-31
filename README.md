@@ -32,11 +32,14 @@ Download a package from [Releases](https://github.com/jtexeira/hyperx-status/rel
 | Debian 12+, Ubuntu 24.04+ | `sudo apt install ./hyperx-status_*_all.deb` |
 | Other x86_64, glibc 2.36+ | AppImage, see below |
 
-Then start it now and at every login:
+The tray starts at the next login, for every user. To start it right away:
 
 ```bash
-systemctl --user enable --now hyperx-tray
+systemctl --user start hyperx-tray
 ```
+
+To turn it off, use `systemctl --user mask --now hyperx-tray` for yourself, or
+`sudo systemctl --global disable hyperx-tray` for everyone.
 
 <details>
 <summary><b>AppImage</b></summary>

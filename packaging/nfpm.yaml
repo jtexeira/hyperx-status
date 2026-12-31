@@ -28,7 +28,8 @@ contents:
   - {src: LICENSE, dst: /usr/share/doc/hyperx-status/copyright, file_info: {mode: 0644}, packager: deb}
 
 scripts:
-  postinstall: packaging/reload-udev.sh
+  postinstall: packaging/postinstall.sh
+  preremove: packaging/preremove.sh
 
 overrides:
   rpm:

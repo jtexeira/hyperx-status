@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ["fedora:43", "fedora:44", "debian:12", "debian:13", "ubuntu:24.04"]
+        image: ["fedora:44", "fedora:45", "debian:12", "debian:13", "ubuntu:24.04"]
     container: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v7

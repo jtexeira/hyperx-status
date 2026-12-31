@@ -2,6 +2,8 @@
 Description=HyperX Cloud III Wireless tray icon
 PartOf=graphical-session.target
 After=graphical-session.target pipewire-pulse.service
+# Not for the login screen, which has a graphical session of its own
+ConditionUser=!@system
 StartLimitIntervalSec=60
 StartLimitBurst=5
 
